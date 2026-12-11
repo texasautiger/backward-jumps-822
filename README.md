@@ -20,3 +20,9 @@ lake env lean Audit.lean
 [Audit.lean](Audit.lean) prints the axiom dependencies for the scalar and finite dimensional results, Brouwer’s theorem, and twelve declarations for the counterexample. It also checks the completeness and separability instances.
 
 The five files in [FixedPointTheorems](FixedPointTheorems) come from [harfe/fixed-point-theorems-lean4 at 93a3eed3](https://github.com/harfe/fixed-point-theorems-lean4/tree/93a3eed3364281a9dbf9652bb52356a8db65057c). Their [MIT license](FixedPointTheorems/LICENSE) is included.
+
+## License
+
+The code is released under the Apache 2.0 license (see [LICENSE](LICENSE)), except the files in
+[FixedPointTheorems](FixedPointTheorems), which keep their MIT license. The note in `paper/` is
+released under CC BY 4.0.
