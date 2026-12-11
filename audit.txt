@@ -1,0 +1,56 @@
+'TimeScale.Nonlinear.scalar_predecessor_mem_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Nonlinear.IsMaximalSolution.backward_window_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Nonlinear.IsMaximalSolution.window_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+@TimeScale.Nonlinear.IsMaximalSolution.window_real : ∀ {T : TimeScale} {f : ℝ → ℝ → ℝ} {x : ℝ → ℝ} {t₀ x₀ : ℝ}
+  {I : Set ℝ},
+  TimeScale.Nonlinear.IsMaximalSolution T f t₀ x₀ I x →
+    TimeScale.Nonlinear.IsLocallyRdContinuousFn T f →
+      TimeScale.Nonlinear.IsLocallyBoundedFn T f →
+        TimeScale.Nonlinear.IsLocallyLipschitzFn T f →
+          TimeScale.Nonlinear.IsRegressiveFn T f →
+            t₀ ∈ T →
+              ∀ {α b M : ℝ},
+                0 ≤ M →
+                  α * M < b →
+                    (∀ s ∈ T, |s - t₀| ≤ α → ∀ u ∈ Metric.ball x₀ b, ‖f s u‖ ≤ M) →
+                      ∀ t ∈ T, |t - t₀| ≤ α → t ∈ I ∧ ‖x t - x₀‖ ≤ M * |t - t₀|
+'brouwer_fixed_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Nonlinear.finiteDimensional_predecessor_mem_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TimeScale.Nonlinear.IsMaximalSolution.backward_window_finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'TimeScale.Nonlinear.IsMaximalSolution.window_finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@TimeScale.Nonlinear.IsMaximalSolution.window_finiteDimensional : ∀ {E : Type u_1} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] {T : TimeScale} {f : ℝ → E → E} {x : ℝ → E} {t₀ : ℝ} {x₀ : E}
+  {I : Set ℝ},
+  TimeScale.Nonlinear.IsMaximalSolution T f t₀ x₀ I x →
+    TimeScale.Nonlinear.IsLocallyRdContinuousFn T f →
+      TimeScale.Nonlinear.IsLocallyBoundedFn T f →
+        TimeScale.Nonlinear.IsLocallyLipschitzFn T f →
+          TimeScale.Nonlinear.IsRegressiveFn T f →
+            t₀ ∈ T →
+              ∀ {α b M : ℝ},
+                0 ≤ M →
+                  α * M < b →
+                    (∀ s ∈ T, |s - t₀| ≤ α → ∀ u ∈ Metric.ball x₀ b, ‖f s u‖ ≤ M) →
+                      ∀ t ∈ T, |t - t₀| ≤ α → t ∈ I ∧ ‖x t - x₀‖ ≤ M * |t - t₀|
+CompleteSpace.prod
+TopologicalSpace.instSeparableSpaceProd
+'SequenceJump.infinite_dimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequenceJump.jump_bijective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequenceJump.unique_predecessor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequenceJump.predecessor_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequenceJump.velocity_lip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequenceJump.rd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequenceJump.regressive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequenceJump.localLip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequenceJump.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequenceJump.window_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequenceJump.backward_jump_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequenceJump.maximal_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+SequenceJump.maximal_counterexample :
+  ∃ I x,
+    TimeScale.Nonlinear.IsMaximalSolution TimeScale.integers field822 1 0 I x ∧
+      0 ∈ I ∧ ‖x 0 - 0‖ = 2 ∧ ¬‖x 0 - 0‖ ≤ 3 / 4 * (1 - 0)

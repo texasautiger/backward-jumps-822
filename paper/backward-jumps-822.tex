@@ -1,0 +1,258 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb}
+\usepackage[textwidth=5.65in,textheight=8.55in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\title[Backward jumps in time scale continuation]{Backward jumps in time scale continuation:\\ a finite dimensional estimate and a Banach space counterexample}
+\author{John M. Davis}
+\date{December 10, 2026}
+\hypersetup{pdfauthor={John M. Davis},pdftitle={Backward jumps in time scale continuation: a finite dimensional estimate and a Banach space counterexample}}
+\begin{document}
+\begin{abstract}
+At a backward jump, regressivity gives a unique predecessor. We study
+when a local velocity bound places it inside the ball used in the
+continuation argument for Bohner and Peterson's Corollary~8.22.
+In finite dimension, Brouwer's theorem gives the predecessor estimate.
+On the integer time scale we construct a bijective jump map on a separable
+Banach space whose velocity is bounded by \(3/4\) on the unit ball but
+whose unique predecessor of zero has norm \(2\). The solution through zero
+exists at every integer time. Lean verifies the finite dimensional estimate
+and its failure in this example.
+\end{abstract}
+\maketitle
+
+\section{The backward step}
+Let \(\sigma\) denote the forward jump on a time scale \(\T\), and put
+\(\mu(s)=\sigma(s)-s\). Consider the initial value problem
+\(x^\Delta=f(t,x)\), \(x(t_0)=x_0\), with \(t_0\in\T\) and state space
+\(E\). At a right-scattered point \(s\), the successor and predecessor
+values \(z=x(\sigma(s))\) and \(w=x(s)\) satisfy
+\[
+ z=J_s(w),\qquad J_s(u)=u+\mu(s)f(s,u).
+\]
+Nonlinear regressivity means that \(J_s:E\to E\) is bijective at each
+\(s\in\T^\kappa\). If \(\norm{f(s,u)}\le M\) is known only for
+\(u\in B=B(x_0,b)\), applying that bound in
+\(\norm{w-z}=\mu(s)\norm{f(s,w)}\) requires \(w\in B\).
+Corollary~8.22 asserts existence and uniqueness on a time interval.
+Here we study the additional quantitative question of how far the
+solution can move at a backward step. The Archive of Formalized Time Scales
+(AFTS) includes a backward-jump hypothesis in its treatment of Bohner
+and Peterson's Corollary~8.22~\cite{BP,AFTS}. For each right-scattered
+\(s\in[t_0-\alpha,t_0)\cap\T\), it asks for the implication
+\begin{equation}\label{jump}
+ \norm{z-x_0}\le M(t_0-\sigma(s)),\quad J_s(w)=z
+ \quad\Longrightarrow\quad w\in B .
+\end{equation}
+
+\begin{theorem}\label{finite}
+Let \(E\) be a finite dimensional real normed space and \(x\) a maximal
+solution through \(x(t_0)=x_0\) with domain \(I\). Assume the AFTS hypotheses of local
+rd-continuity, local boundedness, local Lipschitz continuity in the state,
+and nonlinear regressivity. Suppose \(\alpha,M\ge0\), \(\alpha M<b\), and
+\[
+ \norm{f(s,u)}\le M\qquad(s\in\T,\ |s-t_0|\le\alpha,\ u\in B).
+\]
+Then every \(t\in\T\) with \(|t-t_0|\le\alpha\) belongs to \(I\), and
+\(\norm{x(t)-x_0}\le M|t-t_0|\).
+\end{theorem}
+
+\section{Locating the predecessor}
+\begin{lemma}\label{loc}
+Let \(E\) be as in Theorem~\ref{finite}. Suppose \(h,M\ge0\),
+\(g:E\to E\) is continuous, and \(\norm{g(u)}\le M\) on \(B\).
+If \(J(u)=u+hg(u)\) is injective and \(\norm{z-x_0}+hM<b\), then
+\(z\) has a unique predecessor under \(J\), and it lies in \(B\).
+\end{lemma}
+\begin{proof}
+Choose \(\norm{z-x_0}+hM<R<b\), and let \(K=\overline B(x_0,R)\).
+For \(u\in K\), the point \(F(u)=z-hg(u)\) satisfies
+\[
+ \norm{F(u)-x_0}\le\norm{z-x_0}+h\norm{g(u)}<R .
+\]
+Thus \(F\) is a continuous self-map of the nonempty compact convex
+set \(K\). Brouwer's theorem gives \(F(u)=u\) for some \(u\in K\).
+Equivalently, \(J(u)=z\). Injectivity identifies every predecessor with
+this \(u\), and \(K\subset B\).
+\end{proof}
+
+On the real line there is also a direct proof. With the same \(R\), both
+endpoints \(x_0\pm R\) lie in \(B\), and
+\[
+ J(x_0-R)\le x_0-R+hM<z<x_0+R-hM\le J(x_0+R).
+\]
+The intermediate value theorem supplies a preimage between the endpoints.
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Take \(s,z,w\) as in \eqref{jump}. The successor estimate leaves room for
+the full backward step:
+\[
+ \norm{z-x_0}+\mu(s)M
+ \le M(t_0-\sigma(s))+\mu(s)M
+ =M(t_0-s)\le M\alpha<b .
+\]
+Apply Lemma~\ref{loc} with \(h=\mu(s)\) and \(g=f(s,\cdot)\). Local
+Lipschitz continuity gives continuity of \(g\), and regressivity gives
+injectivity of \(J_s\). This proves \eqref{jump}. The AFTS backward
+theorem now yields domain membership and the displacement estimate to
+the left of \(t_0\). Its forward theorem gives both to the right~\cite{AFTS}.
+\end{proof}
+
+Finite dimension enters when the closed ball \(K\) is declared compact.
+In an infinite dimensional Banach space the same inequalities still map
+\(K\) into itself. A counterexample must do more than exhibit a self-map
+without a fixed point: the associated jump \(J\) must remain bijective on
+the whole space. The next construction enforces that requirement.
+
+\section{A regressive equation on the integer time scale}
+\begin{theorem}\label{counter}
+On \(\T=\Z\) there is an autonomous equation on an infinite dimensional
+separable real Banach space with globally \(2\)-Lipschitz velocity and
+bijective jump map \(J\) such that
+\[
+ \sup_{\norm{u}\le1}\norm{f(u)}\le\tfrac34,\qquad
+ \norm{J^{-1}(0)}=2 .
+\]
+\end{theorem}
+
+\begin{proof}
+Use the supremum norm on the real sequence space
+\[
+ E=\{u=(u_n)_{n\in\Z}: u_n\to0\ (n\to+\infty),\
+                       \lim_{n\to-\infty}u_n\text{ exists in }\R\}.
+\]
+Splitting the sequence at zero identifies \(E\) isometrically with
+\(c_0\times c\) with the maximum norm, where \(c\) denotes the space
+of convergent sequences. Thus \(E\) is separable and complete, and its
+coordinate unit vectors form an infinite linearly independent family.
+The index \(n\) labels a state coordinate; \(t\) denotes time.
+
+Let \(\phi:\R\to\R\) be the odd, increasing, piecewise-linear
+homeomorphism whose graph on \([0,1]\) joins \((0,0)\), \((1/4,1/2)\),
+and \((1,3/4)\). For \(r\ge1\), put \(\phi(r)=2r-5/4\).
+Set \(\psi(r)=(r-2)/4\) and define
+\[
+ (Ju)_n=\begin{cases}
+ u_n-\phi(u_{n-1}),&n\ne0,\\
+ u_0-\psi(u_{-1}),&n=0 .
+ \end{cases}
+ \qquad f(u)=J(u)-u .
+\]
+Continuity of \(\phi\) and \(\phi(0)=0\) preserve the two tail conditions.
+The slopes of \(\phi\) are \(2\) and \(1/3\), and the slope of \(\psi\)
+is \(1/4\). Hence \(f\) is \(2\)-Lipschitz. Both scalar functions have
+absolute value at most \(3/4\) on \([-1,1]\), giving the required velocity
+bound. The exceptional coordinate will force \(u_{-1}=2\) at target zero.
+
+\emph{Bijectivity.} Fix any target \(y\in E\). A solution of \(Ju=y\)
+must eventually satisfy \(y_{n+1}=u_{n+1}-2u_n\) on the positive tail.
+Iterating and using \(u_n\to0\) forces
+\[
+ u_n=-\sum_{j=1}^{\infty}2^{-j}y_{n+j}
+ \qquad\text{for all sufficiently large }n.
+\]
+Conversely, this formula tends to zero since its absolute value is at
+most \(\sup_{k>n}|y_k|\). It therefore lies eventually in the linear
+part of \(\phi\) and solves the required recurrence there. Inverting
+\(\phi\) recovers the finite prefix down to \(u_0\). The exceptional
+equation gives \(u_{-1}=\psi^{-1}(u_0-y_0)\), and the rest is forced by
+\[
+ u_{n-1}=\phi^{-1}(u_n-y_n),\qquad n\le-1.
+\]
+
+We must still show that this negative tail converges. Since
+\(|\phi(r)-2r|\le5/4\), we have
+\[
+ |u_{n-1}|\le\tfrac12\bigl(|u_n|+\norm{y}_\infty+5/4\bigr).
+\]
+Induction bounds the tail by \(\max\{|u_{-1}|,\norm{y}_\infty+5/4\}\).
+Write \(L=\lim_{n\to-\infty}y_n\). The increasing maps
+\(F_n(r)=\phi^{-1}(r-y_n)\) converge uniformly to
+\(F(r)=\phi^{-1}(r-L)\), since \(\phi^{-1}\) is \(3\)-Lipschitz.
+If the tail had distinct lower and upper limits, choose \(q\) strictly
+between them with \(F(q)\ne q\). This is possible because the equation
+\(q-\phi(q)=L\) has at most one root on each linear piece. If \(F(q)>q\),
+then eventually \(F_n\) preserves \([q,\infty)\); if \(F(q)<q\),
+it eventually preserves \((-\infty,q]\). Either alternative prevents
+repeated crossings of \(q\) as \(n\) decreases. Thus the tail converges.
+We have constructed exactly one \(u\in E\) for every \(y\in E\).
+
+\emph{The predecessor of zero.} For \(y=0\), the positive tail and its
+finite prefix vanish. Now \(\psi(u_{-1})=0\) forces \(u_{-1}=2\).
+On the outer linear piece the backward recursion gives
+\[
+ u_{-k}=\tfrac54+\tfrac34\,2^{1-k},\qquad k\ge1.
+\]
+Consequently \(\norm{J^{-1}(0)}_\infty=2\).
+\end{proof}
+
+Take \(t_0=1\), \(x_0=0\), \(\alpha=b=1\), and \(M=3/4\). On \(\Z\),
+\(\mu=1\) and the equation is \(x(t+1)=J(x(t))\). Bijectivity yields a
+solution for every integer time by iteration in both directions. The
+Lipschitz field satisfies the local regularity hypotheses, and
+\(\alpha M<b\). At \(s=0\), the successor \(z=x(1)=0\) meets the premise
+of \eqref{jump} with equality, yet its predecessor has norm \(2\). The
+solution exists at time zero and violates the displacement estimate there:
+\[
+ \norm{x(0)-x_0}=2>\tfrac34=M(t_0-0).
+\]
+Thus the local bound and regressivity alone do not imply the predecessor
+estimate in a general Banach space. In this example the unique global
+orbit satisfies the interval-existence conclusion of Corollary~8.22.
+
+\section{Formal verification}
+Lean 4.36.0 checked the companion modules against AFTS revision
+\href{https://github.com/timescales-lean/TimeScales/tree/28a1f47482f58a00d91088b7914eacc8bb51e6c1}{\code{28a1f474}}.
+
+\begingroup\raggedright
+\emph{Continuation.} In \code{ScalarContinuation.lean} and
+\code{FiniteDimensionalContinuation.lean}, the predecessor lemmas take
+a given \(w\) with \(J(w)=z\) and prove \(w\in B\). The finite dimensional
+proof imports a checked proof of Brouwer's theorem~\cite{Brouwer}.
+Within \code{TimeScale.Nonlinear.IsMaximalSolution},
+\code{backward\_window\_real} and \code{backward\_window\_finiteDimensional}
+give domain membership and the displacement bound using the velocity
+bound on the backward interval alone. The declarations
+\code{window\_real} and \code{window\_finiteDimensional} give both
+conclusions on the symmetric interval.
+
+\emph{Counterexample.} In \code{InfiniteDimensionalCounterexample.lean}
+the namespace \code{SequenceJump} contains the construction. Lean
+certifies completeness, separability, and infinite dimension. It proves
+\code{jump\_bijective} for every target, using a contraction for the
+linear positive tail and a lower-limit/upper-limit argument for the
+negative tail. It verifies the global Lipschitz and unit-ball bounds,
+local rd-continuity, local boundedness, local Lipschitz continuity, and
+regressivity in the AFTS definitions. The declarations
+\code{unique\_predecessor} and \code{predecessor\_norm} give uniqueness
+and norm \(2\) at target zero. The formal norm proof uses a tail bound
+and the coordinate \(u_{-1}=2\). Finally, \code{backward\_jump\_fails}
+negates \eqref{jump}, and \code{maximal\_counterexample} supplies a
+maximal solution through \((1,0)\) with \(0\) in its domain and with
+displacement \(2\) at that time. The axiom audits for the scalar and
+finite dimensional results, the imported Brouwer theorem, and the twelve
+audited counterexample declarations report only \code{propext},
+\code{Classical.choice}, and \code{Quot.sound}.
+\par\endgroup
+
+\section*{Acknowledgment}
+OpenAI Codex assisted in developing the proofs, writing and checking the
+Lean formalizations, and drafting this note.
+\begin{thebibliography}{3}
+\bibitem{BP} M. Bohner and A. Peterson,
+\emph{Dynamic Equations on Time Scales: An Introduction with Applications},
+Birkh\"auser, Boston, 2001, Corollary~8.22.
+\bibitem{AFTS} Archive of Formalized Time Scales,
+\href{https://github.com/timescales-lean/TimeScales/blob/28a1f47482f58a00d91088b7914eacc8bb51e6c1/TimeScales/Extensions/MaximalSolution.lean#L747-L934}{\emph{Maximal solutions}},
+forward and backward continuation theorems, revision \texttt{28a1f474}.
+\bibitem{Brouwer} harfe,
+\href{https://github.com/harfe/fixed-point-theorems-lean4/blob/93a3eed3364281a9dbf9652bb52356a8db65057c/FixedPointTheorems/brouwer.lean}{\emph{Fixed point theorems in Lean 4}},
+declaration \texttt{brouwer\_fixed\_point}, revision \texttt{93a3eed3}.
+\end{thebibliography}
+\end{document}

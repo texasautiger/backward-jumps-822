@@ -1,0 +1,21 @@
+name = "backward-jumps-822"
+version = "0.1.0"
+defaultTargets = ["ScalarContinuation", "FiniteDimensionalContinuation", "InfiniteDimensionalCounterexample"]
+allowNonModules = true
+
+[[require]]
+name = "TimeScales"
+git = "https://github.com/timescales-lean/TimeScales.git"
+rev = "28a1f47482f58a00d91088b7914eacc8bb51e6c1"
+
+[[lean_lib]]
+name = "FixedPointTheorems"
+
+[[lean_lib]]
+name = "FiniteDimensionalContinuation"
+
+[[lean_lib]]
+name = "ScalarContinuation"
+
+[[lean_lib]]
+name = "InfiniteDimensionalCounterexample"
